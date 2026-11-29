@@ -492,3 +492,8 @@ h1, h2, h3 { text-wrap: balance; letter-spacing: -.02em; }
 .media-sub { margin: 36px 0 14px; font: 600 13px/1 var(--mono); letter-spacing: .14em; color: var(--d-dim); }
 .media-grid + .gallery, .media-grid + figure { margin-top: 36px; }
 @media (max-width: 520px) { .media-grid.tall { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* 세로 화면 캡처 모음 (다운로드 상세) */
+.dd-shots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 18px; max-width: 880px; align-items: start; }
+.dd-shots .dd-fig img { background: #fff; }
+@media (max-width: 720px) { .dd-shots { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }

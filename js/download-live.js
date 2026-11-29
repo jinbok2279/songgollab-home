@@ -32,13 +32,28 @@
   }
   function safeUrl(u) { return /^https:\/\/drive\.google\.com\//.test(u) ? u : ''; }
   function txt(el, s) { if (el && s) el.textContent = s; }
+  // 등록 전 '준비 중' 자리(data-pending)를 실제 다운로드 버튼으로 바꿈
+  function activate(span, url, label) {
+    if (!span || !url) return null;
+    var a = document.createElement('a');
+    a.className = span.className.replace(/\bis-off\b/, '').trim();
+    a.href = url; a.rel = 'noopener'; a.textContent = label;
+    span.parentNode.replaceChild(a, span);
+    return a;
+  }
 
   /* 카드(목록 페이지) 갱신 */
   function fillCard(card, p) {
     var url = safeUrl(p.url);
     var btn = card.querySelector('.dl-act a.btn-primary');
     if (btn && url) btn.href = url;
+    if (!btn) activate(card.querySelector('.dl-act [data-pending]'), url, '무료 체험판 다운로드');
     var soft = card.querySelectorAll('.chips .chip-soft');
+    var hasDate = Array.prototype.some.call(soft, function (c) { return /^\d{4}-\d{2}-\d{2}$/.test(c.textContent.trim()); });
+    if (!hasDate && p.date && soft[0]) {   // 등록 전 카드에는 날짜 칸이 없음
+      var dc = el('span', 'chip chip-soft', ymd(p.date));
+      soft[0].parentNode.insertBefore(dc, soft[0].nextSibling);
+    }
     soft.forEach(function (c) {
       var t = c.textContent.trim();
       if (/^v\d/.test(t) && p.version) c.textContent = 'v' + p.version;
@@ -52,7 +67,7 @@
   function fillHash(root, p) {
     var hash = root.querySelector('.dl-hash');
     if (hash) {
-      if (p.sha256) txt(hash.querySelector('code'), p.sha256);
+      if (p.sha256) { txt(hash.querySelector('code'), p.sha256); hash.style.display = ''; }
       else hash.style.display = 'none';   // 새 파일의 값을 모르면 옛 값을 보이지 않음
     }
     root.querySelectorAll('.dl-note code, .dd-meta code').forEach(function (c) {
@@ -119,6 +134,9 @@
     var p = m && byApp[m[1]];
     if (!p) return;
     var url = safeUrl(p.url);
+    document.querySelectorAll('.dd-cta [data-pending]').forEach(function (sp) {
+      activate(sp, url, '30일 무료 체험 받기 (' + (p.platform || 'Windows') + (p.size ? ' · ' + mb(p.size) : '') + ')');
+    });
     document.querySelectorAll('.dd-cta a.btn-primary').forEach(function (b) {
       if (url) b.href = url;
       if (p.size) b.textContent = b.textContent.replace(/\d+(\.\d+)?MB/, mb(p.size));
@@ -127,10 +145,16 @@
       meta.textContent = meta.textContent
         .replace(/^v[\d.]+/, p.version ? 'v' + p.version : '$&')
         .replace(/\d{4}-\d{2}-\d{2}/, p.date ? ymd(p.date) : '$&');
+      if (p.date && !/\d{4}-\d{2}-\d{2}/.test(meta.textContent))
+        meta.textContent = meta.textContent.replace(/^(v[\d.]+)/, '$1 · ' + ymd(p.date));
     });
     fillHash(document, p);
     // 버전 기록 표에 새 버전 한 줄 추가
-    var body = document.querySelector('.pv-table tbody');
+    var body = null;   // '버전' 머리글이 있는 표(버전 기록)만
+    document.querySelectorAll('.pv-table table').forEach(function (t) {
+      var th = t.querySelector('thead th');
+      if (!body && th && th.textContent.trim() === '버전') body = t.querySelector('tbody');
+    });
     var first = body && body.querySelector('tr th');
     if (body && p.version && first && newer(p.version, first.textContent.trim())) {
       var tr = document.createElement('tr');
