@@ -21,7 +21,14 @@
     var v = bytes / 1000000;   // 사이트 표기와 같은 십진 MB
     return (v >= 10 ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100).toString().replace(/\.0+$/, '') + 'MB';
   }
-  function verNum(v) { return String(v || '').split(/[^0-9]+/).filter(Boolean).map(Number); }
+  // 2.0.0-rc.5 처럼 시험판 표시가 있으면 정식(2.0.0)보다 낮게 봄: [2,0,0,0,5] < [2,0,0,1]
+  function verNum(v) {
+    var m = String(v || '').replace(/^v/, '').split('-');
+    var main = m[0].split(/[^0-9]+/).filter(Boolean).map(Number);
+    while (main.length < 3) main.push(0);
+    if (m.length > 1) return main.concat([0], m.slice(1).join('-').split(/[^0-9]+/).filter(Boolean).map(Number));
+    return main.concat([1]);
+  }
   function newer(a, b) {
     var x = verNum(a), y = verNum(b);
     for (var i = 0; i < Math.max(x.length, y.length); i++) {
@@ -144,10 +151,10 @@
     });
     document.querySelectorAll('.dd-cta .dd-meta').forEach(function (meta) {
       meta.textContent = meta.textContent
-        .replace(/^v[\d.]+/, p.version ? 'v' + p.version : '$&')
+        .replace(/^v\d[\w.\-]*/, p.version ? 'v' + p.version : '$&')
         .replace(/\d{4}-\d{2}-\d{2}/, p.date ? ymd(p.date) : '$&');
       if (p.date && !/\d{4}-\d{2}-\d{2}/.test(meta.textContent))
-        meta.textContent = meta.textContent.replace(/^(v[\d.]+)/, '$1 · ' + ymd(p.date));
+        meta.textContent = meta.textContent.replace(/^(v\d[\w.\-]*)/, '$1 · ' + ymd(p.date));
     });
     fillHash(document, p);
     // 버전 기록 표에 새 버전 한 줄 추가
