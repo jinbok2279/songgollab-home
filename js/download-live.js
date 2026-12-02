@@ -30,7 +30,8 @@
     }
     return false;
   }
-  function safeUrl(u) { return /^https:\/\/drive\.google\.com\//.test(u) ? u : ''; }
+  // 구글 드라이브 주소만 (100MB 넘는 파일은 drive.usercontent.google.com 으로 받음)
+  function safeUrl(u) { return /^https:\/\/drive(\.usercontent)?\.google\.com\//.test(u) ? u : ''; }
   function txt(el, s) { if (el && s) el.textContent = s; }
   // 등록 전 '준비 중' 자리(data-pending)를 실제 다운로드 버튼으로 바꿈
   function activate(span, url, label) {
