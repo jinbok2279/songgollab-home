@@ -501,3 +501,13 @@ h1, h2, h3 { text-wrap: balance; letter-spacing: -.02em; }
 /* 가로 화면 캡처 한 장 (다운로드 상세) */
 .dd-wide { margin: 18px 0 0; max-width: 1040px; }
 .dd-wide img { width: 100%; height: auto; border-radius: 14px; }
+
+/* 처음 써 보기(사용법) */
+#guide{scroll-margin-top:84px}
+#guide .dd-steps>li>b:first-child{color:var(--ink)}
+.dd-tips{margin-top:26px;padding:18px 22px;border:1px solid var(--line,#e5e7eb);border-radius:14px;background:var(--orange-pale)}
+.dd-tips h3{margin:0 0 6px;font-size:16px}
+.dd-tips .dd-list{margin:0}
+.dd-guide-link{margin:10px 0 0;font-size:15px}
+.dd-guide-link a{font-weight:700;color:var(--orange-hi);text-decoration:none}
+.dd-guide-link a:hover{text-decoration:underline}
