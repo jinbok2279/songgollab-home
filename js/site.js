@@ -3,6 +3,7 @@
 (function () {
   "use strict";
   document.documentElement.classList.remove("no-js");
+  var EN = (document.documentElement.lang || "").slice(0, 2) === "en";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   // ---- mobile menu
@@ -12,7 +13,7 @@
     btn.addEventListener("click", function () {
       var open = nav.classList.toggle("is-open");
       btn.setAttribute("aria-expanded", String(open));
-      btn.setAttribute("aria-label", open ? "메뉴 닫기" : "메뉴 열기");
+      btn.setAttribute("aria-label", open ? (EN ? "Close menu" : "메뉴 닫기") : (EN ? "Open menu" : "메뉴 열기"));
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && nav.classList.contains("is-open")) { nav.classList.remove("is-open"); btn.setAttribute("aria-expanded", "false"); btn.focus(); }
@@ -57,7 +58,7 @@
     if (!id) return;
     var f = document.createElement("iframe");
     f.src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0&playsinline=1";
-    f.title = frame.getAttribute("data-title") || "영상";
+    f.title = frame.getAttribute("data-title") || (EN ? "Video" : "영상");
     f.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; fullscreen";
     f.allowFullscreen = true;
     frame.innerHTML = "";
@@ -70,13 +71,13 @@
     var cb = "__sgFeed" + Date.now() + Math.floor(Math.random() * 1e4);
     var s = document.createElement("script");
     var timer = setTimeout(fail, 8000);
-    function fail() { cleanup(); if (!keepOnEmpty) list.innerHTML = '<p class="empty">글을 불러오지 못했습니다. <a href="https://songgollab.blogspot.com">블로그에서 보기 ↗</a></p>'; }
+    function fail() { cleanup(); if (!keepOnEmpty) list.innerHTML = EN ? '<p class="empty">Couldn\'t load posts. <a href="https://songgollab.blogspot.com">See the blog ↗</a></p>' : '<p class="empty">글을 불러오지 못했습니다. <a href="https://songgollab.blogspot.com">블로그에서 보기 ↗</a></p>'; }
     function cleanup() { clearTimeout(timer); try { delete window[cb]; } catch (e) { window[cb] = undefined; } if (s.parentNode) s.parentNode.removeChild(s); }
     window[cb] = function (data) {
       cleanup();
       var entries = (data && data.feed && data.feed.entry) || [];
       if (!entries.length) {
-        if (!keepOnEmpty) list.innerHTML = '<p class="empty">이 프로젝트 라벨이 붙은 글이 아직 없습니다.</p>';
+        if (!keepOnEmpty) list.innerHTML = EN ? '<p class="empty">No posts with this project label yet.</p>' : '<p class="empty">이 프로젝트 라벨이 붙은 글이 아직 없습니다.</p>';
         return;
       }
       var frag = document.createDocumentFragment();
@@ -86,8 +87,8 @@
         var a = document.createElement("a"); a.href = link.href;
         var small = document.createElement("small");
         var d = new Date(en.published && en.published.$t);
-        small.textContent = "송골랩 블로그" + (isNaN(d) ? "" : " · " + d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0"));
-        var span = document.createElement("span"); span.textContent = (en.title && en.title.$t) || "제목 없음";
+        small.textContent = (EN ? "SONGGOL LAB blog" : "송골랩 블로그") + (isNaN(d) ? "" : " · " + d.getFullYear() + "." + String(d.getMonth() + 1).padStart(2, "0") + "." + String(d.getDate()).padStart(2, "0"));
+        var span = document.createElement("span"); span.textContent = (en.title && en.title.$t) || (EN ? "Untitled" : "제목 없음");
         a.appendChild(small); a.appendChild(span); frag.appendChild(a);
       });
       if (frag.childNodes.length) { list.innerHTML = ""; list.appendChild(frag); }
@@ -108,7 +109,7 @@
         [].forEach.call(lf.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
         var label = b.getAttribute("data-log-label");
         var feed = label ? base.replace("/feeds/posts/default", "/feeds/posts/default/-/" + encodeURIComponent(label)) : base;
-        target.innerHTML = '<p class="empty">불러오는 중…</p>';
+        target.innerHTML = EN ? '<p class="empty">Loading…</p>' : '<p class="empty">불러오는 중…</p>';
         loadFeed(target, feed, false);
       });
     });

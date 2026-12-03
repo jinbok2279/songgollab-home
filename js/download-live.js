@@ -38,6 +38,10 @@
     return false;
   }
   // 구글 드라이브 주소만 (100MB 넘는 파일은 drive.usercontent.google.com 으로 받음)
+  // 영문 페이지(/en/)에서는 영어 문구
+  var EN = (document.documentElement.lang || '').slice(0, 2) === 'en';
+  var L = EN ? { dl: 'Download free trial', trial: '30-day free trial', file: 'File: ', drive: ' · downloaded from Google Drive', get: 'Get the 30-day free trial', ver: 'Version', newv: 'New version' }
+             : { dl: '무료 체험판 다운로드', trial: '30일 무료 체험', file: '파일: ', drive: ' · 구글 드라이브에서 받습니다', get: '30일 무료 체험 받기', ver: '버전', newv: '새 버전' };
   function safeUrl(u) { return /^https:\/\/drive(\.usercontent)?\.google\.com\//.test(u) ? u : ''; }
   function txt(el, s) { if (el && s) el.textContent = s; }
   // 등록 전 '준비 중' 자리(data-pending)를 실제 다운로드 버튼으로 바꿈
@@ -55,7 +59,7 @@
     var url = safeUrl(p.url);
     var btn = card.querySelector('.dl-act a.btn-primary');
     if (btn && url) btn.href = url;
-    if (!btn) activate(card.querySelector('.dl-act [data-pending]'), url, '무료 체험판 다운로드');
+    if (!btn) activate(card.querySelector('.dl-act [data-pending]'), url, L.dl);
     var soft = card.querySelectorAll('.chips .chip-soft');
     var hasDate = Array.prototype.some.call(soft, function (c) { return /^\d{4}-\d{2}-\d{2}$/.test(c.textContent.trim()); });
     if (!hasDate && p.date && soft[0]) {   // 등록 전 카드에는 날짜 칸이 없음
@@ -94,13 +98,13 @@
     if (p.version) chips.appendChild(el('span', 'chip chip-soft', 'v' + p.version));
     if (p.date) chips.appendChild(el('span', 'chip chip-soft', ymd(p.date)));
     if (p.size) chips.appendChild(el('span', 'chip chip-soft', mb(p.size)));
-    chips.appendChild(el('span', 'chip chip-soft', '30일 무료 체험'));
+    chips.appendChild(el('span', 'chip chip-soft', L.trial));
     main.appendChild(chips);
     main.appendChild(el('h3', '', p.name));
     if (p.desc) main.appendChild(el('p', '', p.desc));
     if (p.sha256) { var h = el('p', 'dl-hash'); h.appendChild(el('span', '', 'SHA-256')); h.appendChild(el('code', '', p.sha256)); main.appendChild(h); }
-    if (p.fileName) { var n = el('p', 'dl-note'); n.appendChild(document.createTextNode('파일: ')); n.appendChild(el('code', '', p.fileName)); n.appendChild(document.createTextNode(' · 구글 드라이브에서 받습니다')); main.appendChild(n); }
-    var act = el('div', 'dl-act'), b = el('a', 'btn btn-primary', '무료 체험판 다운로드');
+    if (p.fileName) { var n = el('p', 'dl-note'); n.appendChild(document.createTextNode(L.file)); n.appendChild(el('code', '', p.fileName)); n.appendChild(document.createTextNode(L.drive)); main.appendChild(n); }
+    var act = el('div', 'dl-act'), b = el('a', 'btn btn-primary', L.dl);
     b.href = safeUrl(p.url); b.rel = 'noopener';
     act.appendChild(b);
     if (p.size) act.appendChild(el('span', 'dl-sub', (p.platform || 'Windows') + ' · ' + mb(p.size)));
@@ -143,7 +147,7 @@
     if (!p) return;
     var url = safeUrl(p.url);
     document.querySelectorAll('.dd-cta [data-pending]').forEach(function (sp) {
-      activate(sp, url, '30일 무료 체험 받기 (' + (p.platform || 'Windows') + (p.size ? ' · ' + mb(p.size) : '') + ')');
+      activate(sp, url, L.get + ' (' + (p.platform || 'Windows') + (p.size ? ' · ' + mb(p.size) : '') + ')');
     });
     document.querySelectorAll('.dd-cta a.btn-primary').forEach(function (b) {
       if (url) b.href = url;
@@ -161,14 +165,14 @@
     var body = null;   // '버전' 머리글이 있는 표(버전 기록)만
     document.querySelectorAll('.pv-table table').forEach(function (t) {
       var th = t.querySelector('thead th');
-      if (!body && th && th.textContent.trim() === '버전') body = t.querySelector('tbody');
+      if (!body && th && th.textContent.trim() === L.ver) body = t.querySelector('tbody');
     });
     var first = body && body.querySelector('tr th');
     if (body && p.version && first && newer(p.version, first.textContent.trim())) {
       var tr = document.createElement('tr');
       tr.appendChild(el('th', '', 'v' + p.version));
       tr.appendChild(el('td', '', p.date ? ymd(p.date) : ''));
-      tr.appendChild(el('td', '', p.notes || '새 버전'));
+      tr.appendChild(el('td', '', (EN && /[가-힣]/.test(p.notes || '')) ? L.newv : (p.notes || L.newv)));
       body.insertBefore(tr, body.firstChild);
     }
   }
