@@ -141,6 +141,24 @@
       return;
     }
 
+    // 상세 페이지에 프로그램이 여러 개(예: Windows·Android)면 data-app 으로 각각 채움
+    var multi = document.querySelectorAll('.dd-cta [data-app], .dl-hash[data-app]');
+    if (multi.length) {
+      multi.forEach(function (node) {
+        var q = byApp[node.getAttribute('data-app')];
+        if (!q) return;
+        var u = safeUrl(q.url);
+        if (node.classList.contains('dl-hash')) {
+          if (q.sha256) { txt(node.querySelector('code'), q.sha256); node.style.display = ''; }
+        } else if (node.hasAttribute('data-pending')) {
+          activate(node, u, (EN ? q.platform + ' — ' : q.platform + ' ') + L.get.replace(/^30일 /, '30일 ') + ' (' + (q.size ? mb(q.size) : q.platform) + ')');
+        } else if (node.tagName === 'A' && u) {
+          node.href = u;
+        }
+      });
+      return;
+    }
+
     // 상세 페이지 /download/<app>/
     var m = location.pathname.match(/\/download\/([a-z0-9-]+)\/?/);
     var p = m && byApp[m[1]];
