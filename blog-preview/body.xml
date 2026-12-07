@@ -1,0 +1,105 @@
+<body class='nb'>
+<header class='nb-top'><div class='nb-in'>
+<a class='nb-brand' expr:href='data:blog.homepageUrl'><img alt='' src='@@SYM@@'/>송골랩 블로그 <small>songgollab</small></a>
+<nav class='nb-toplinks'><a href='https://airang.songgollab.co.kr' rel='noopener' target='_blank'>아이랑</a><a href='https://www.youtube.com/channel/UCDEJ8hzgEEN52QtiqdF8-ew' rel='noopener' target='_blank'>유튜브</a><a href='https://www.instagram.com/songgollab/' rel='noopener' target='_blank'>인스타</a><a class='nb-hp' href='https://songgollab.co.kr' rel='noopener' target='_blank'>홈페이지 ↗</a></nav>
+</div></header>
+<div class='nb-in'>
+<div class='nb-cover'><img alt='' class='nb-cover-sym' src='@@SYM@@'/><div class='nb-cover-txt'><h1>송골랩 블로그</h1><p>필요한 건, 직접 만들어 씁니다 — 엔지니어의 공개 작업실 이야기</p></div></div>
+<nav class='nb-tabs' id='nb-tabs'><a expr:href='data:blog.homepageUrl'>전체글</a></nav>
+<div class='nb-grid'>
+<aside class='nb-side'>
+<div class='nb-box nb-prof'><div class='nb-prof-img'><img alt='송골랩' src='@@SYM@@'/></div><div class='nb-prof-name'>송골랩</div><div class='nb-prof-id'>songgollab</div>
+<p class='nb-prof-desc'>생활에 필요한 프로그램과 IoT를<br/>직접 만들고, 써 보고, 기록합니다.</p>
+<div class='nb-prof-btns'><a class='nb-btn pri' href='https://songgollab.co.kr' rel='noopener' target='_blank'>홈페이지</a><a class='nb-btn' href='https://airang.songgollab.co.kr' rel='noopener' target='_blank'>아이랑</a></div>
+<div class='nb-sns'><a href='https://www.youtube.com/channel/UCDEJ8hzgEEN52QtiqdF8-ew' rel='noopener' target='_blank'>유튜브</a><a href='https://www.instagram.com/songgollab/' rel='noopener' target='_blank'>인스타그램</a><a href='https://blog.naver.com/songgollab' rel='noopener' target='_blank'>네이버</a></div></div>
+<b:section class='nb-sec' id='nb-side' showaddelement='false'>
+<b:widget id='Label1' locked='false' title='카테고리' type='Label' version='2' visible='true'>
+@@LABELSET@@
+<b:includable id='main'>
+<div class='nb-box'><h3 class='nb-box-h'>카테고리</h3><ul class='nb-cat' id='nb-cat'>
+<li class='all'><a expr:href='data:blog.homepageUrl'><span>전체보기</span><span class='n' id='nb-total'/></a></li>
+<b:loop values='data:labels' var='label'><li><a expr:href='data:label.url'><span><data:label.name/></span><span class='n'><data:label.count/></span></a></li></b:loop>
+</ul></div>
+</b:includable>
+</b:widget>
+</b:section>
+<div class='nb-box'><h3 class='nb-box-h'>최근 글</h3><ul class='nb-recent' id='nb-recent'><li>불러오는 중…</li></ul></div>
+<div class='nb-box'><form action='/search' class='nb-search' method='get'><input aria-label='블로그 검색' name='q' placeholder='블로그 검색'/><button type='submit'>검색</button></form></div>
+</aside>
+<main class='nb-main' id='nb-main'>
+<b:section class='nb-sec' id='main' showaddelement='false'>
+<b:widget id='Blog1' locked='true' title='블로그 게시물' type='Blog' version='2' visible='true'>
+@@BLOGSET@@
+<b:includable id='main'>
+<b:if cond='data:view.isSingleItem'>
+<b:loop values='data:posts' var='post'>
+<article class='nb-post'>
+<b:if cond='data:post.labels'><div class='nb-post-cat'><data:post.labels.first.name/></div></b:if>
+<b:if cond='data:post.title'><h1 class='nb-post-t'><data:post.title/></h1></b:if>
+<div class='nb-post-m'><img alt='' src='@@SYM@@'/><strong>송골랩</strong><b:if cond='data:view.isPost'><span><data:post.date/></span></b:if></div>
+<div class='nb-post-body'><data:post.body/></div>
+<b:if cond='data:post.labels'><div class='nb-tags'><b:loop values='data:post.labels' var='l'><a expr:href='data:l.url'>#<data:l.name/></a></b:loop></div></b:if>
+<b:if cond='data:view.isPost'>
+<div class='nb-end'><a href='https://songgollab.co.kr' rel='noopener' target='_blank'><i>SL</i><div><b>송골랩 홈페이지</b><span>만든 프로그램·다운로드 보기</span></div></a><a href='https://airang.songgollab.co.kr' rel='noopener' target='_blank'><i>아</i><div><b>아이랑</b><span>우리 동네 아이 정보, 무료</span></div></a></div>
+<div class='nb-share'><button class='nb-copy' type='button'>링크 복사</button><a href='#comments'>댓글</a></div>
+</b:if>
+</article>
+<b:if cond='data:view.isPost'>
+<div class='nb-nav2'><b:if cond='data:olderPageUrl'><a class='prev' expr:href='data:olderPageUrl'>← 이전 글</a></b:if><b:if cond='data:newerPageUrl'><a class='next' expr:href='data:newerPageUrl'>다음 글 →</a></b:if></div>
+<div class='nb-cmt'><b:include data='post' name='commentPicker'/></div>
+</b:if>
+</b:loop>
+<b:else/>
+<section class='nb-list'>
+<div class='nb-list-h'><b:if cond='data:view.isLabelSearch'><h2><data:view.search.label/></h2><b:elseif cond='data:view.isSearch and data:view.search.query'/><h2>‘<data:view.search.query/>’ 검색 결과</h2><b:elseif cond='data:view.isArchive'/><h2><data:view.archive.rangeMessage/></h2><b:else/><h2>전체글</h2></b:if><span id='nb-count'/></div>
+<b:loop values='data:posts' var='post'>
+<a class='nb-item' expr:href='data:post.url'><div class='nb-item-b'>
+<b:if cond='data:post.labels'><div class='nb-item-cat'><data:post.labels.first.name/></div></b:if>
+<h3 class='nb-item-t'><data:post.title/></h3>
+<p class='nb-item-s'><data:post.snippets.short/></p>
+<div class='nb-item-m'><data:post.date/></div>
+</div><b:if cond='data:post.featuredImage'><div class='nb-thumb'><img alt='' expr:src='data:post.featuredImage.isResizable ? resizeImage(data:post.featuredImage, 264, &quot;1:1&quot;) : data:post.featuredImage' loading='lazy'/></div></b:if></a>
+</b:loop>
+<b:if cond='not data:posts'><div class='nb-empty'>아직 글이 없습니다.</div></b:if>
+<b:if cond='data:newerPageUrl or data:olderPageUrl'><div class='nb-pager'><b:if cond='data:newerPageUrl'><a expr:href='data:newerPageUrl'>← 최신 글</a><b:else/><span/></b:if><b:if cond='data:olderPageUrl'><a expr:href='data:olderPageUrl'>이전 글 더 보기 →</a></b:if></div></b:if>
+</section>
+</b:if>
+</b:includable>
+</b:widget>
+</b:section>
+</main>
+</div>
+</div>
+<footer class='nb-foot'><div class='nb-in'><a href='https://songgollab.co.kr' rel='noopener' target='_blank'>송골랩 홈페이지</a><a href='https://airang.songgollab.co.kr' rel='noopener' target='_blank'>아이랑</a><a href='mailto:songgollab@gmail.com'>songgollab@gmail.com</a><span class='cp'>© 송골랩 SONGGOL LAB</span></div></footer>
+<div class='blogger-reserved'>
+<b:section id='nb-hidden' showaddelement='false'>
+@@OLDWIDGETS@@
+</b:section>
+</div>
+<script>//<![CDATA[
+(function(){
+  var path=decodeURIComponent(location.pathname), cat=document.getElementById('nb-cat'), tabs=document.getElementById('nb-tabs');
+  var home=path==='/'||path==='';
+  if(cat){
+    var links=cat.querySelectorAll('a');
+    for(var i=0;i<links.length;i++){
+      var a=links[i], u=decodeURIComponent(a.pathname||''), on=(i===0?home:(path===u));
+      if(on)a.className='on';
+      if(i>0&&tabs){var t=document.createElement('a');t.href=a.href;t.textContent=a.querySelector('span').textContent;if(on)t.className='on';tabs.appendChild(t);}
+    }
+    if(home&&tabs.firstChild)tabs.firstChild.className='on';
+  }
+  var imgs=document.querySelectorAll('.nb-thumb img');
+  for(var j=0;j<imgs.length;j++){var s=imgs[j].getAttribute('src')||'';if(/img\.youtube\.com\/vi\/[^/]+\/default\.jpg/.test(s))imgs[j].src=s.replace('/default.jpg','/hqdefault.jpg');}
+  fetch('/feeds/posts/summary?alt=json&max-results=5').then(function(r){return r.json()}).then(function(d){
+    var tot=d.feed.openSearch$totalResults.$t, el=document.getElementById('nb-total'); if(el)el.textContent=tot;
+    var c=document.getElementById('nb-count'); if(c&&home)c.textContent=tot+'개의 글';
+    var ul=document.getElementById('nb-recent'); if(!ul)return; ul.innerHTML='';
+    (d.feed.entry||[]).forEach(function(e){var li=document.createElement('li'),a=document.createElement('a');a.textContent=e.title.$t;a.href=e.link.filter(function(l){return l.rel==='alternate'})[0].href;li.appendChild(a);ul.appendChild(li);});
+  }).catch(function(){});
+  var cp=document.querySelector('.nb-copy');
+  if(cp)cp.addEventListener('click',function(){var u=location.href.split('?')[0].split('#')[0];(navigator.clipboard?navigator.clipboard.writeText(u):Promise.reject()).then(function(){cp.textContent='복사됨';setTimeout(function(){cp.textContent='링크 복사'},1600)},function(){prompt('링크',u)});});
+})();
+//]]></script>
+</body>
+</html>
