@@ -22,7 +22,7 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="/css/site.css?v=20261214">
+<link rel="stylesheet" href="/css/site.css?v=20261214b">
 <link rel="alternate" hreflang="ko" href="https://songgollab.co.kr/lab/"><link rel="alternate" hreflang="en" href="https://songgollab.co.kr/en/lab/"><link rel="alternate" hreflang="x-default" href="https://songgollab.co.kr/lab/">
 </head>
 <body class="page">
@@ -30,7 +30,7 @@
 <header class="site-head"><div class="wrap">
   <a class="brand" href="/" aria-label="송골랩 처음으로"><b>송골랩</b><span>SONGGOL LAB</span></a>
   <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="메뉴 열기"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-  <nav class="nav" id="site-nav" aria-label="주 메뉴"><ul><li><a href="/drive-console/">드라이브 콘솔</a></li><li><a href="/airang/">아이랑</a></li><li><a href="/lab/" aria-current="page">작업실</a></li><li><a href="/shop/">상점</a></li><li><a href="/download/">다운로드</a></li><li><a href="/about/">만든 사람</a></li><li><a class="nav-cta" href="/contact/">문의</a></li><li><a class="lang" href="/en/lab/" lang="en" hreflang="en">EN</a></li></ul></nav>
+  <nav class="nav" id="site-nav" aria-label="주 메뉴"><ul><li><a href="/drive-console/">드라이브 콘솔</a></li><li><a href="/airang/">아이랑</a></li><li class="nav-dd"><a href="/lab/" aria-current="page">작업실</a><ul class="nav-sub"><li><a href="None/lab/#cat-iot">IoT</a></li><li><a href="None/lab/#cat-semi">반도체</a></li><li><a href="None/lab/#cat-life">생활</a></li><li><a href="None/lab/#cat-ai">AI·자동화</a></li></ul></li><li><a href="/shop/">상점</a></li><li><a href="/download/">다운로드</a></li><li><a href="/about/">만든 사람</a></li><li><a class="nav-cta" href="/contact/">문의</a></li><li><a class="lang" href="/en/lab/" lang="en" hreflang="en">EN</a></li></ul></nav>
 </div></header>
 <main id="main">
 <div class="wrap"><nav class="crumbs" aria-label="현재 위치"><a href="/">처음</a><span aria-hidden="true">›</span><span>작업실</span></nav>
@@ -42,7 +42,7 @@ function show(c){document.body.setAttribute('data-catview',c);for(var i=0;i<tabs
 for(var j=0;j<secs.length;j++){var sc=secs[j],k=sc.getAttribute('data-cat'),hasN=!!sc.querySelector('.cat-notes');sc.hidden=!(c==='all'||c===k||(c==='notes'&&hasN));}}
 function fromHash(){var h=(location.hash||'').replace('#','');if(h.indexOf('cat-')===0)return h.slice(4);if(h==='notes')return 'notes';return 'all';}
 for(var i=0;i<tabs.length;i++)tabs[i].addEventListener('click',function(e){e.preventDefault();var c=this.getAttribute('data-cat');show(c);history.replaceState(null,'',c==='all'?location.pathname:(c==='notes'?'#notes':'#cat-'+c));var t=document.querySelector('.cat-tabs');if(t&&t.getBoundingClientRect().top<0)t.scrollIntoView({behavior:'smooth'});});
-show(fromHash());})();</script></main>
+show(fromHash());window.addEventListener('hashchange',function(){show(fromHash());var t=document.querySelector('.cat-tabs');if(t)t.scrollIntoView({behavior:'smooth'});});})();</script></main>
 <footer class="site-foot"><div class="wrap">
   <div><h2>송골랩</h2><p style="margin:0;color:var(--d-dim)">필요한 건, 직접 만들어 씁니다.<br>엔지니어의 공개 작업실.</p></div>
   <div><h2>써 보기</h2><ul><li><a href="/drive-console/">드라이브 콘솔</a></li><li><a href="/airang/">아이랑</a></li><li><a href="/shop/">상점</a></li><li><a href="/download/">다운로드</a></li><li><a href="/drive-console-privacy">드라이브 콘솔 개인정보처리방침</a></li><li><a href="/gostop-privacy">송골 고스톱 개인정보처리방침</a></li></ul></div>

@@ -531,3 +531,21 @@ h1, h2, h3 { text-wrap: balance; letter-spacing: -.02em; }
 body[data-catview="notes"] .cat-sec .cards { display: none; }
 body[data-catview="notes"] .cat-sec .cat-notes { margin-top: 0; }
 .dl-row .chip-cat { font-size: 12px; }
+
+/* ===== 작업실 메뉴 아래 분류 (2026-12-14) ===== */
+.nav-dd { position: relative; }
+.nav .nav-sub { display: none; position: absolute; top: 100%; left: 0; min-width: 190px; flex-direction: column; align-items: stretch; gap: 2px; padding: 8px; margin-top: 6px; background: #fff; border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 18px 36px -18px rgba(0,0,0,.35); z-index: 60; }
+.nav .nav-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.nav-dd:hover > .nav-sub, .nav-dd:focus-within > .nav-sub { display: flex; }
+.nav .nav-sub a { width: 100%; min-height: 40px; border-radius: 10px; font-size: 14px; justify-content: space-between; }
+.nav .nav-sub a::after { content: "\2192"; color: var(--line-2); font-size: 13px; }
+.nav .nav-sub a:hover::after { color: var(--orange); }
+.home .nav .nav-sub { background: var(--navy-2); border-color: var(--navy-line); }
+@media (max-width: 960px) {
+  .nav .nav-sub { display: flex; position: static; margin: 0 0 6px; padding: 0 0 0 14px; background: transparent; border: 0; box-shadow: none; min-width: 0; }
+  .nav .nav-sub::before { display: none; }
+  .nav .nav-sub a { font-size: 15px; min-height: 38px; color: var(--ink-2); }
+  .nav .nav-sub a::after { content: none; }
+  .home .nav .nav-sub { background: transparent; }
+  .home .nav .nav-sub a { color: var(--d-ink); opacity: .8; }
+}
