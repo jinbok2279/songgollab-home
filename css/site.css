@@ -511,3 +511,23 @@ h1, h2, h3 { text-wrap: balance; letter-spacing: -.02em; }
 .dd-guide-link{margin:10px 0 0;font-size:15px}
 .dd-guide-link a{font-weight:700;color:var(--orange-hi);text-decoration:none}
 .dd-guide-link a:hover{text-decoration:underline}
+
+/* ===== 작업실 분류 (2026-12-14) ===== */
+.cat-tabs { position: sticky; top: 68px; z-index: 20; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 8px 0 40px; padding: 10px 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+.cat-tabs::-webkit-scrollbar { display: none; }
+.cat-tab { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card); color: var(--ink); font-weight: 700; font-size: 15px; }
+.cat-tab small { font: 500 12px/1 var(--mono); color: var(--ink-2); }
+.cat-tab:hover { color: var(--orange); border-color: var(--orange); }
+.cat-tab.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cat-tab.on small { color: rgba(255,255,255,.75); }
+.cat-anchor { display: block; height: 0; scroll-margin-top: 140px; }
+.cat-sec { padding-bottom: 64px; scroll-margin-top: 140px; }
+.cat-sec[hidden] { display: none; }
+.cat-sec h2 small.cat-count { font: 500 14px/1 var(--mono); color: var(--ink-2); margin-left: 8px; vertical-align: middle; }
+.chip-cat { background: var(--ink); border-color: var(--ink); color: #fff; font-weight: 500; }
+.cat-notes { margin-top: 28px; }
+.cat-notes-h { margin: 0 0 6px; font-weight: 700; font-size: 16px; }
+.cat-notes-h small { font-weight: 400; color: var(--ink-2); margin-left: 6px; }
+body[data-catview="notes"] .cat-sec .cards { display: none; }
+body[data-catview="notes"] .cat-sec .cat-notes { margin-top: 0; }
+.dl-row .chip-cat { font-size: 12px; }
