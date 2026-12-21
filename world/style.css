@@ -99,3 +99,33 @@ body.light #app .card-body h3,body.light #app h1,body.light #app h2,body.light #
 .mobile-nav a.active{color:var(--mint);background:#67f4d81a}
 .mobile-nav a.active .mn-ico{transform:translateY(-3px) scale(1.12)}
 .mobile-nav a:active .mn-ico{transform:scale(.92)}
+/* ── 움직임 레이어 (motion.js) ── */
+.mt-canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.map-content .map-pin{z-index:2}
+.map-content.mt-zooming{transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+.mt-veil{position:absolute;inset:0;background:#0c1d24;opacity:0;pointer-events:none;transition:opacity .3s;z-index:6}
+.mt-veil.cover{opacity:1}
+.mt-controls{position:absolute;left:18px;bottom:62px;display:flex;gap:6px;flex-wrap:wrap;z-index:3}
+.mt-controls button{background:#091820ed;min-height:40px;padding:8px 12px;font-size:13px}
+.mt-controls .mt-seg{display:flex;gap:4px}
+.world.mt-wide .sidebar,.world.mt-wide .world-panel{display:none}
+.building-stage.mt-reveal{animation:mtReveal .58s ease-out}
+.mt-floor{position:absolute;left:3%;right:3%;border:2px solid var(--mint);border-radius:14px;background:linear-gradient(90deg,#67f4d812,#67f4d82e,#67f4d812);box-shadow:0 0 30px #67f4d8a0,inset 0 0 28px #67f4d833;pointer-events:none;opacity:0;transition:top .35s,height .35s,opacity .25s;z-index:1}
+.mt-floor.active{opacity:1;animation:mtFloor 2.5s infinite}
+.mt-strong .mt-floor.active{border-width:3px;background:linear-gradient(90deg,#67f4d81f,#67f4d850,#67f4d81f);box-shadow:0 0 40px #67f4d8,inset 0 0 34px #67f4d866}
+.building-stage .floor-pin{z-index:2}
+.world.mt-paused .map-pin.selected,.world.mt-paused .mt-floor{animation-play-state:paused}
+@keyframes mtReveal{from{opacity:.2;transform:scale(1.1)}to{opacity:1;transform:scale(1)}}
+@keyframes mtFloor{50%{box-shadow:0 0 22px #67f4d860,inset 0 0 18px #67f4d822}}
+@media(max-width:760px){
+ .mt-controls{position:relative;left:auto;bottom:auto;justify-content:center;margin:8px 0 0}
+ .mt-controls button{min-height:38px;padding:7px 10px;font-size:12px}
+ .world.mt-wide .map-stage{bottom:0}
+ .world.mt-wide{min-height:calc(100svh - 116px)}
+}
+@media(prefers-reduced-motion:reduce){.map-content.mt-zooming,.mt-floor,.building-stage.mt-reveal{transition:none!important;animation:none!important}}
+.map-content.mt-zooming .map-pin{opacity:0;transition:opacity .35s}
+@media(max-width:760px){
+ .mt-controls{margin:10px 0 0;position:relative;z-index:3}
+ #mtWide{display:none}
+}
