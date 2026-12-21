@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs>
+<linearGradient id="a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6fe8ff"/><stop offset="1" stop-color="#1a8fd6"/></linearGradient>
+<linearGradient id="as" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b7fc0"/><stop offset="1" stop-color="#0d4f86"/></linearGradient>
+<linearGradient id="m" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8ffbe3"/><stop offset="1" stop-color="#14b894"/></linearGradient>
+<linearGradient id="ms" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11a383"/><stop offset="1" stop-color="#086b55"/></linearGradient>
+<linearGradient id="v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c3a6ff"/><stop offset="1" stop-color="#7a4dff"/></linearGradient>
+<linearGradient id="vs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6a3de6"/><stop offset="1" stop-color="#4422a8"/></linearGradient></defs>
+<ellipse cx="32" cy="58" rx="26" ry="3.5" fill="#000" opacity=".25"/>
+<path d="M6 28h12v28H6z" fill="url(#v)"/><path d="M18 28l5-3v31h-5z" fill="url(#vs)"/><path d="M6 28l5-3h12l-5 3z" fill="#e0d2ff"/>
+<path d="M40 22h12v34H40z" fill="url(#m)"/><path d="M52 22l5-3v37h-5z" fill="url(#ms)"/><path d="M40 22l5-3h12l-5 3z" fill="#d8fff6"/>
+<path d="M22 10h16v46H22z" fill="url(#a)"/><path d="M38 10l6-4v50h-6z" fill="url(#as)"/><path d="M22 10l6-4h16l-6 4z" fill="#d6f6ff"/>
+<path d="M30 6V1" stroke="#ff5a7a" stroke-width="2" stroke-linecap="round"/><circle cx="30" cy="1.5" r="1.6" fill="#ff5a7a"/>
+<g fill="#fff6b0"><rect x="25" y="15" width="3" height="3"/><rect x="32" y="15" width="3" height="3"/><rect x="25" y="22" width="3" height="3"/><rect x="32" y="29" width="3" height="3"/><rect x="25" y="36" width="3" height="3"/><rect x="32" y="43" width="3" height="3"/><rect x="9" y="33" width="2.5" height="2.5"/><rect x="13" y="40" width="2.5" height="2.5"/><rect x="43" y="28" width="2.5" height="2.5"/><rect x="47" y="36" width="2.5" height="2.5"/><rect x="43" y="44" width="2.5" height="2.5"/></g>
+<path d="M24 12v40" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>
+</svg>

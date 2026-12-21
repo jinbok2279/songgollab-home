@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs>
+<linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a65"/><stop offset="1" stop-color="#d63a22"/></linearGradient>
+<linearGradient id="rs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c7351f"/><stop offset="1" stop-color="#99230f"/></linearGradient>
+<linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f3d39e"/></linearGradient>
+<linearGradient id="ws" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9c48a"/><stop offset="1" stop-color="#c99a5a"/></linearGradient>
+<linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c5cff"/><stop offset="1" stop-color="#4b2fd0"/></linearGradient></defs>
+<ellipse cx="32" cy="58" rx="22" ry="3.5" fill="#000" opacity=".25"/>
+<path d="M42 30l12-6v26l-12 6z" fill="url(#ws)"/>
+<path d="M10 30h32v26H10z" fill="url(#w)"/>
+<path d="M44 10h6v12l-6 3z" fill="url(#rs)"/>
+<path d="M26 6L4 31h40z" fill="url(#r)"/>
+<path d="M26 6l30 12-12 13z" fill="url(#rs)"/>
+<path d="M26 9L9 28" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>
+<rect x="21" y="40" width="10" height="16" rx="2" fill="url(#d)"/><circle cx="28.5" cy="48.5" r="1.2" fill="#ffd84a"/>
+<rect x="13" y="37" width="6" height="6" rx="1" fill="#7fdcff"/><rect x="33" y="37" width="6" height="6" rx="1" fill="#7fdcff"/>
+</svg>

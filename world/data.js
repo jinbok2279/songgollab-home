@@ -1,7 +1,7 @@
 // 자동 생성: gen_data.py — 공개 승인된 정보만 담는 홈페이지 공개 스냅샷
 window.SONGGOL_WORLD={
 "schemaVersion": 1,
-"revision": "homepage-lab-2026-12-20",
+"revision": "homepage-lab-2026-12-21",
 "publishedAt": null,
 "source": "songgollab.co.kr 작업실 페이지(2026-12 기준)에서 추출, 중앙관제 NEXUS CITY 건물·층 ID 사용",
 "districts": [
@@ -2133,5 +2133,392 @@ window.SONGGOL_WORLD={
 "source": "/lab/smart-farm/",
 "action": null
 }
+],
+"downloads": {
+"items": [
+{
+"id": "drive-console",
+"platform": "Android",
+"cat": "",
+"version": "",
+"date": "",
+"size": "",
+"name": "드라이브 콘솔",
+"desc": "차량용 안드로이드 태블릿 대시보드",
+"req": "Android 7.0 이상 · 태블릿 또는 휴대폰 · 블루투스 OBD 동글",
+"note": "① 플레이스토어에서 쓰는 Gmail 계정으로 테스터 그룹에 가입하고, ② 테스터 되기를 누른 뒤 플레이스토어에서 설치합니다. 가입 직후 그룹 화면에 '권한 없음'이 떠도 정상입니다. 차나 동글이 없어도 참여할 수 있어요. 자세한 참여 방법 →",
+"sha": "",
+"icon": null,
+"links": [
+{
+"t": "작업실 소개",
+"href": "/drive-console/"
+},
+{
+"t": "개인정보처리방침",
+"href": "/drive-console-privacy"
+}
+],
+"buttons": [
+{
+"t": "① 테스터 그룹 가입",
+"href": "https://groups.google.com/g/driveconsole-test"
+},
+{
+"t": "② 테스터 되기 · 설치",
+"href": "https://play.google.com/apps/testing/kr.songgollab.driveconsole"
+}
+],
+"pending": false,
+"live": false
+},
+{
+"id": "domyeon-note-android",
+"platform": "Android",
+"cat": "반도체",
+"version": "v1.6.3",
+"date": "2026-12-06",
+"size": "54.3MB",
+"name": "도면노트",
+"desc": "평면도만 있어도 배관 높이를 3D로 확인하는 현장용 CAD 도면 뷰어 — DWG·DXF, 도면은 기기 안에만",
+"req": "Android 태블릿·핸드폰 · APK 직접 설치(\"출처를 알 수 없는 앱\" 허용) · 체험판 등록에 인터넷 필요",
+"note": "파일: DomyeonNote_Trial.apk · 구글 드라이브에서 받습니다",
+"sha": "",
+"icon": "/media/dl/domyeon-note/icon.png",
+"links": [
+{
+"t": "자세히 보기 · 설치 방법",
+"href": "/download/domyeon-note/"
+},
+{
+"t": "사용법",
+"href": "/download/domyeon-note/#guide"
+},
+{
+"t": "작업실에서 보기",
+"href": "/lab/domyeon-note/"
+}
+],
+"buttons": [],
+"pending": true,
+"live": true
+},
+{
+"id": "music-request-android",
+"platform": "Android",
+"cat": "생활",
+"version": "v1.9.7",
+"date": "2026-12-14",
+"size": "49.3MB",
+"name": "매장 음악 신청",
+"desc": "손님이 QR로 유튜브 노래를 신청하면 매장이 순서대로 틀어 줍니다 — 매장 BGM 이어 재생, 매장 TV 전광판, 디자인 3종",
+"req": "Android 태블릿 (카운터에 두고 사용) · APK 직접 설치(\"출처를 알 수 없는 앱\" 허용) · 매장 와이파이 필요",
+"note": "파일: MusicRequest_Trial.apk · 구글 드라이브에서 받습니다",
+"sha": "",
+"icon": "/media/dl/music-request/icon.png",
+"links": [
+{
+"t": "자세히 보기 · 설치 방법",
+"href": "/download/music-request/"
+},
+{
+"t": "사용법",
+"href": "/download/music-request/#guide"
+},
+{
+"t": "작업실에서 보기",
+"href": "/lab/music-request/"
+}
+],
+"buttons": [],
+"pending": true,
+"live": true
+},
+{
+"id": "music-request",
+"platform": "Windows",
+"cat": "생활",
+"version": "v1.9.6",
+"date": "2026-12-14",
+"size": "12.3MB",
+"name": "매장 음악 신청",
+"desc": "손님이 QR로 유튜브 노래를 신청하면 매장이 순서대로 틀어 줍니다 — 매장 BGM 이어 재생, 매장 TV 전광판, 디자인 3종",
+"req": "Windows 10 / 11 (64비트) · 카운터 PC 1대 · 매장 와이파이 필요 · 손님은 앱 없이 QR",
+"note": "파일: MusicRequest_Trial_Setup.exe · 구글 드라이브에서 받습니다",
+"sha": "",
+"icon": "/media/dl/music-request/icon.png",
+"links": [
+{
+"t": "자세히 보기 · 설치 방법",
+"href": "/download/music-request/"
+},
+{
+"t": "사용법",
+"href": "/download/music-request/#guide"
+},
+{
+"t": "작업실에서 보기",
+"href": "/lab/music-request/"
+}
+],
+"buttons": [],
+"pending": true,
+"live": true
+},
+{
+"id": "printbench",
+"platform": "Windows",
+"cat": "IoT",
+"version": "v0.10.5",
+"date": "2026-11-28",
+"size": "53.5MB",
+"name": "SonggolLab 3D Print Bench",
+"desc": "3D 프린터 여러 대를 한 화면에서 보고, 맡기고, 안전하게 돌리는 Windows 통합 관제 프로그램",
+"req": "Windows 10 / 11 (64비트)",
+"note": "파일: SonggolLab_3DPrintBench_Setup.exe · 구글 드라이브에서 받습니다",
+"sha": "feff34b3009d282514732222fb4563e3327dc30b92efd014e8c5412a2ee384a3",
+"icon": null,
+"links": [
+{
+"t": "자세히 보기 · 설치 방법",
+"href": "/download/printbench/"
+},
+{
+"t": "사용법",
+"href": "/download/printbench/#guide"
+},
+{
+"t": "작업실 소개",
+"href": "/lab/printbench/"
+}
+],
+"buttons": [
+{
+"t": "무료 체험판 다운로드",
+"href": "https://drive.google.com/uc?export=download&id=1PZyTDmBg7rt-5qh1-1Da2_1uLapVuXYi"
+}
+],
+"pending": false,
+"live": true
+},
+{
+"id": "terranext",
+"platform": "Windows",
+"cat": "생활",
+"version": "v0.6.8",
+"date": "2026-11-28",
+"size": "55.6MB",
+"name": "TerraNext 테라넥스트",
+"desc": "토지·부동산 종합정보 분석 시스템",
+"req": "Windows 10 / 11 (64비트) · 인터넷 필요",
+"note": "파일: TerraNext_Setup.exe · 구글 드라이브에서 받습니다",
+"sha": "34d6a09392e1b552a6482fe1416468e736ddd27515a420be08fea00225dbe9a1",
+"icon": null,
+"links": [
+{
+"t": "자세히 보기 · 설치 방법",
+"href": "/download/terranext/"
+},
+{
+"t": "사용법",
+"href": "/download/terranext/#guide"
+},
+{
+"t": "작업실 소개",
+"href": "/lab/terranext/"
+}
+],
+"buttons": [
+{
+"t": "무료 체험판 다운로드",
+"href": "https://drive.google.com/uc?export=download&id=1If8PEc9PHOp3ERJwl_ezUzC9TKFPuegy"
+}
+],
+"pending": false,
+"live": true
+},
+{
+"id": "songgol-studio",
+"platform": "Windows",
+"cat": "AI·자동화",
+"version": "v0.7.0",
+"date": "",
+"size": "200.4MB",
+"name": "송골랩 쇼츠 메이커",
+"desc": "영상을 넣고 버튼 하나만 누르면, 요즘 스타일 쇼츠가 완성됩니다",
+"req": "Windows 10 / 11 (64비트) · 처음 실행할 때와 AI 자막·내레이션에는 인터넷 필요 · 말소리 자막은 처음 한 번 약 480MB 내려받기",
+"note": "파일: SonggolStudio_Setup.exe · 구글 드라이브에서 받습니다 · 설치하면 \"송골랩 스튜디오\"로 나타납니다",
+"sha": "2504cfa2b506575a6f41c93b38f9c435c1e062cc6bf383f0ed99a67dc07e7cad",
+"icon": "/assets/prog/songgol-studio.png",
+"links": [
+{
+"t": "자세히 보기 · 설치 방법",
+"href": "/download/songgol-studio/"
+},
+{
+"t": "사용법",
+"href": "/download/songgol-studio/#guide"
+}
+],
+"buttons": [
+{
+"t": "무료 체험판 다운로드",
+"href": "https://drive.usercontent.google.com/download?id=1_1G4vrl13xYxJd60NdgQE87n00O_Unjr&export=download&confirm=t"
+}
+],
+"pending": false,
+"live": true
+},
+{
+"id": "revisit-book",
+"platform": "Windows",
+"cat": "생활",
+"version": "v0.3.0",
+"date": "",
+"size": "15MB",
+"name": "재방문 방명록",
+"desc": "손님이 방명록을 쓰면 쿠폰이 나가고, 다시 올 때쯤 문자가 갑니다",
+"req": "매장 Windows 노트북·PC 1대(켜 두기) · 같은 와이파이의 키오스크/태블릿(선택) · 문자 무제한 안드로이드 폰(선택)",
+"note": "파일: RevisitBook_Setup.exe · 구글 드라이브에서 받습니다",
+"sha": "",
+"icon": null,
+"links": [
+{
+"t": "자세히 보기 · 설치 방법",
+"href": "/download/revisit-book/"
+},
+{
+"t": "사용법",
+"href": "/download/revisit-book/#guide"
+}
+],
+"buttons": [],
+"pending": true,
+"live": true
+},
+{
+"id": "er-analyzer",
+"platform": "Windows",
+"cat": "반도체",
+"version": "v2.0.0-rc.5",
+"date": "",
+"size": "31.6MB",
+"name": "SONGGOLLAB ER Analyzer",
+"desc": "측정 엑셀을 넣으면 웨이퍼 맵, 균일도, 조건별 비교, 보고서까지 한 번에 — 반도체 공정 식각률(E/R)·막 두께·균일도 분석",
+"req": "Windows 10 / 11 (64비트) · 인터넷 없이 PC 안에서만 분석 · 첫 실행 때만 인터넷 필요",
+"note": "30일 무료 체험판 · 구글 드라이브에서 받습니다",
+"sha": "",
+"icon": "/media/dl/er-analyzer/icon.png",
+"links": [
+{
+"t": "자세히 보기 · 설치 방법",
+"href": "/download/er-analyzer/"
+},
+{
+"t": "사용법",
+"href": "/download/er-analyzer/#guide"
+}
+],
+"buttons": [],
+"pending": true,
+"live": true
+},
+{
+"id": "domyeon-note",
+"platform": "Windows",
+"cat": "반도체",
+"version": "v1.6.3",
+"date": "2026-12-06",
+"size": "15.5MB",
+"name": "도면노트",
+"desc": "평면도만 있어도 배관 높이를 3D로 확인하는 현장용 CAD 도면 뷰어 — DWG·DXF, 도면은 기기 안에만",
+"req": "Windows 10 / 11 · 체험판 등록에 인터넷 필요",
+"note": "파일: DomyeonNote_Trial_Setup.exe · 구글 드라이브에서 받습니다",
+"sha": "",
+"icon": "/media/dl/domyeon-note/icon.png",
+"links": [
+{
+"t": "자세히 보기 · 설치 방법",
+"href": "/download/domyeon-note/"
+},
+{
+"t": "사용법",
+"href": "/download/domyeon-note/#guide"
+},
+{
+"t": "작업실에서 보기",
+"href": "/lab/domyeon-note/"
+}
+],
+"buttons": [],
+"pending": true,
+"live": true
+}
+],
+"steps": [
+[
+"설치",
+"다운로드한 설치 파일을 실행해 설치합니다."
+],
+[
+"처음 실행",
+"처음 실행할 때 인터넷 연결 과 이메일 입력 이 필요합니다. 만료 안내를 보내 드리기 위해서입니다."
+],
+[
+"30일 체험",
+"30일 동안 모든 기능을 제한 없이 쓸 수 있습니다. 만료 3일 전에 프로그램에서 알려 드립니다."
+],
+[
+"체험 후",
+"체험이 끝나도 작업한 파일은 그대로 남아 있습니다."
 ]
+],
+"know": [
+[
+"30일 무료 체험",
+"Windows 프로그램은 설치 후 30일 동안 모든 기능을 써 볼 수 있습니다. 결제 정보는 받지 않습니다."
+],
+[
+"구글 드라이브에서 받기",
+"설치 파일은 송골랩 구글 드라이브에 있습니다. 내려받기 버튼을 누르면 바로 받습니다."
+],
+[
+"작업 자료는 내 PC에",
+"프로그램으로 만든 파일과 자료는 이용자 PC에만 저장되고 송골랩으로 보내지 않습니다."
+]
+],
+"faq": [
+[
+"\"Windows의 PC 보호\" 파란 창이 떠요.",
+"송골랩은 작은 개발사라 아직 마이크로소프트 서명 인증서가 없어서 나오는 안내입니다. [추가 정보] → [실행] 을 누르면 설치됩니다."
+],
+[
+"인터넷 없이도 쓸 수 있나요?",
+"처음 실행할 때만 인터넷이 필요합니다. 그 뒤로는 최대 3일까지 인터넷 없이 쓸 수 있고, 연결되면 자동으로 다시 확인합니다."
+],
+[
+"다른 PC에 설치하면 체험 기간이 새로 시작되나요?",
+"체험 기간은 PC마다 따로 계산됩니다. 같은 PC에서 지웠다가 다시 설치해도 체험 기간은 처음부터 다시 시작되지 않습니다."
+],
+[
+"체험이 끝나면 어떻게 하나요?",
+"정식 버전 판매는 준비 중입니다. 문의: songgollab@gmail.com"
+],
+[
+"내 정보를 지우고 싶어요.",
+"songgollab@gmail.com 으로 요청하시면 바로 삭제합니다."
+],
+[
+"프로그램을 지우려면?",
+"Windows 설정 → 앱 → 설치된 앱에서 프로그램을 찾아 제거합니다."
+],
+[
+"안드로이드 APK는 어떻게 설치하나요?",
+"플레이스토어 밖에서 받은 APK는 처음 열 때 '출처를 알 수 없는 앱 설치'를 허용해야 설치됩니다. 설치가 끝나면 다시 꺼 두어도 됩니다."
+]
+],
+"privacy": "체험판은 이메일, 암호화된 기기 식별값, 프로그램 사용 기록(실행 횟수·사용 시간·사용 기능)을 수집합니다. 작업한 파일과 자료는 PC에만 저장되고 송골랩으로 보내지 않습니다. 자세한 내용은 개인정보처리방침 을 참고하세요.",
+"intro": "Windows·Android 프로그램은 30일 동안 무료로 써 볼 수 있습니다. 결제 정보는 필요 없습니다.",
+"bug": "🛠 전문 개발사가 아니라, 실제로 쓰면서 필요한 부분을 직접 만들다 보니 버그가 있을 수 있습니다. 문제가 생기면 songgollab@gmail.com 으로 메일 꼭 부탁드립니다."
+}
 };
